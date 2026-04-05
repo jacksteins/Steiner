@@ -2,8 +2,6 @@ import React from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useData } from '../../contexts/DataContext';
 import { useSchoolYear } from '../../hooks/useSchoolYear';
-import { calculateGrade } from '../../lib/utils';
-import { GradeBadge } from '../../components/UI/Badge';
 import { Card, StatCard } from '../../components/UI/Card';
 
 export default function StudentDashboard() {
@@ -100,20 +98,21 @@ export default function StudentDashboard() {
                 {scoredAssignments.map(a => {
                   const score = scoreMap.get(a.id);
                   const cls = state.classSections.find(c => c.id === a.class_section_id);
-                  const grade = score?.points_earned != null
-                    ? calculateGrade(score.points_earned, a.total_points)
-                    : null;
+                  const isExcused = score?.excuse_code != null && score.excuse_code !== '';
                   return (
                     <div key={a.id} className="flex items-center justify-between">
                       <div>
                         <p className="text-sm font-medium text-gray-800">{a.name}</p>
                         <p className="text-xs text-gray-500">{cls?.course_name} — Term {a.term}</p>
                       </div>
-                      {grade ? (
-                        <GradeBadge percent={grade.percentRounded} />
-                      ) : (
-                        <span className="text-xs text-gray-400">Excused</span>
-                      )}
+                      {/* No grade percentages on dashboard — show raw score only */}
+                      <span className="text-sm font-semibold text-gray-700">
+                        {isExcused ? (
+                          <span className="text-xs text-gray-400 italic">{score!.excuse_code}</span>
+                        ) : score?.points_earned != null ? (
+                          `${score.points_earned}/${a.total_points}`
+                        ) : '—'}
+                      </span>
                     </div>
                   );
                 })}

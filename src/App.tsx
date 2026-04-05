@@ -19,6 +19,7 @@ import StudentInterviews from './pages/student/ParentTeacherInterviews';
 // Teacher pages
 import TeacherDashboard from './pages/teacher/Dashboard';
 import TeacherAttendance from './pages/teacher/Attendance';
+import TeacherClasses from './pages/teacher/Classes';
 import TeacherMarkLogbook from './pages/teacher/MarkLogbook';
 import TeacherReportCards from './pages/teacher/ReportCards';
 import StudentSpotlight from './pages/teacher/StudentSpotlight';
@@ -31,6 +32,7 @@ import AdminClasses from './pages/admin/Classes';
 import AdminAttendanceMonitor from './pages/admin/AttendanceMonitor';
 import AdminInfractions from './pages/admin/Infractions';
 import AdminReportCards from './pages/admin/ReportCards';
+import AdminScheduleBuilder from './pages/admin/ScheduleBuilder';
 import AdminSchoolYears from './pages/admin/SchoolYears';
 import AdminAuditLogs from './pages/admin/AuditLogs';
 import AdminSettings from './pages/admin/Settings';
@@ -63,6 +65,9 @@ function AppRoutes() {
       {/* Teacher portal */}
       <Route element={<AppLayout title="Dashboard" requiredRole="TEACHER" />}>
         <Route path="/teacher" element={<TeacherDashboard />} />
+      </Route>
+      <Route element={<AppLayout title="Classes" requiredRole="TEACHER" />}>
+        <Route path="/teacher/classes" element={<TeacherClasses />} />
       </Route>
       <Route element={<AppLayout title="Attendance" requiredRole="TEACHER" />}>
         <Route path="/teacher/attendance" element={<TeacherAttendance />} />
@@ -98,6 +103,9 @@ function AppRoutes() {
       </Route>
       <Route element={<AppLayout title="Report Cards" requiredRole="ADMIN" />}>
         <Route path="/admin/report-cards" element={<AdminReportCards />} />
+      </Route>
+      <Route element={<AppLayout title="Schedule Builder" requiredRole="ADMIN" />}>
+        <Route path="/admin/schedule" element={<AdminScheduleBuilder />} />
       </Route>
       <Route element={<AppLayout title="School Years" requiredRole="ADMIN" />}>
         <Route path="/admin/school-years" element={<AdminSchoolYears />} />
